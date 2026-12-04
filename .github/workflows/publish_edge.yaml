@@ -11,6 +11,9 @@ on:
     branches:
       - snap-26
 
+permissions:
+  contents: read
+
 jobs:
   publish_to_edge:
     # self-hosted runner so we can access launchpad

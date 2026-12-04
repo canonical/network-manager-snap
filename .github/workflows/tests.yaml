@@ -8,6 +8,9 @@ on:
     branches:
       - snap-26
 
+permissions:
+  contents: read
+
 jobs:
   build:
     # self-hosted runner so we can access gce from external repos
