@@ -11,6 +11,9 @@ on:
     # Run on the first Sunday of the month at 02:00 UTC
     - cron: '0 2 1-7 * SUN'
 
+permissions:
+  contents: read
+
 jobs:
   publish_to_edge:
     # self-hosted runner so we can access launchpad

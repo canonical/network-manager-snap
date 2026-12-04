@@ -5,6 +5,9 @@ on:
     branches:
       - snap-24
 
+permissions:
+  contents: write
+
 jobs:
   build_release:
     permissions:
