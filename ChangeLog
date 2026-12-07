@@ -1,3 +1,527 @@
+2026-12-07 network-manager 1.36.6-17
+
+  [ Guilherme Puida <guilherme.moreira@canonical.com> ]
+  * snap-22 no-change rebuild
+    Merge pull request #85 from canonical/s22-ncr-1
+
+  [ Meulengracht <the_meulengracht@hotmail.com> ]
+  * github: add reposcan security scan workflow
+    Merge pull request #87 from PedroMondadori/ci-reposcan
+
+  [ Changes in primed packages ]
+  
+  libcurl3-gnutls (built from curl) updated from 7.81.0-1ubuntu1.22 to 7.81.0-1ubuntu1.30:
+  
+    curl (7.81.0-1ubuntu1.30) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Information exposure from stale AWS SigV4 authentication.
+        - debian/patches/CVE-2026-86409.patch: clear CURLAUTH_AWS_SIGV4 when
+          CURLOPT_AWS_SIGV4 is set to NULL in lib/setopt.c.
+        - CVE-2026-86409
+      * SECURITY UPDATE: Credential exposure to an HTTP proxy in CONNECT.
+        - debian/patches/CVE-2026-86414.patch: do not react to 401 responses to a
+          CONNECT request in lib/http_proxy.c.
+        - CVE-2026-86414
+      * SECURITY UPDATE: Improper handling of HSTS entries on load.
+        - debian/patches/CVE-2026-87862.patch: match only the exact host, not
+          parent domains, when removing duplicates while loading an HSTS file in
+          lib/hsts.c.
+        - CVE-2026-87862
+      * SECURITY UPDATE: Command injection in IMAP APPEND with CURLOPT_CRLF.
+        - debian/patches/CVE-2026-87864.patch: reject APPEND when CRLF conversion
+          is enabled, as it makes the upload size unknown in lib/imap.c.
+        - CVE-2026-87864
+      * SECURITY UPDATE: Use after free in FTP wildcard matching.
+        - debian/patches/CVE-2026-92388-1.patch: stop overwriting set.write_func
+          and set.out in lib/sendf.c, lib/ftp.h, lib/ftp.c, lib/ftplistparser.c,
+          lib/ftplistparser.h.
+        - debian/patches/CVE-2026-92388-2.patch: only use the list parser in the
+          CURLWC_MATCHING state in lib/ftplistparser.c.
+        - CVE-2026-92388
+      * SECURITY UPDATE: Information exposure from TFTP transfer direction
+        confusion.
+        - debian/patches/CVE-2026-92389.patch: return CURLE_TFTP_ILLEGAL when a
+          server response does not match the transfer direction in lib/tftp.c.
+        - CVE-2026-92389
+      * SECURITY UPDATE: Stack overflow from deeply nested MIME structures.
+        - debian/patches/CVE-2026-92391.patch: free MIME handles non-recursively in
+          curl_mime_free in lib/mime.c.
+        - CVE-2026-92391
+      * SECURITY UPDATE: Credential exposure in CURLINFO_EFFECTIVE_URL.
+        - debian/patches/CVE-2026-94266.patch: return a copy of the URL without
+          credentials for CURLINFO_EFFECTIVE_URL in lib/getinfo.c, lib/transfer.c,
+          lib/url.c, lib/urldata.h.
+        - CVE-2026-94266
+  
+     -- Charles Cochran <charles.cochran@canonical.com>  Mon, 12 Oct 2026 18:12:33 -0400
+  
+    curl (7.81.0-1ubuntu1.29) jammy-security; urgency=medium
+  
+      [ Charles Cocharn ]
+      * SECURITY UPDATE: Use after free in HTTP/2 server push.
+        - debian/patches/CVE-2026-18924.patch: make server push transfers
+          inherit share from parent in lib/http2.c.
+        - CVE-2026-18924
+      * SECURITY UPDATE: Public key pinning bypass.
+        - debian/patches/CVE-2026-80230.patch: require server cert if public
+          key pinned in lib/vtls/openssl.c.
+        - CVE-2026-80230
+      * SECURITY UPDATE: Cookie injection for public suffix domains.
+        - debian/patches/CVE-2026-82209.patch: ensure cookies set for an exact
+          PSL domain are host-only in lib/cookie.c, tests/data/Makefile.inc,
+          tests/data/test1136, tests/data/test2318.
+        - CVE-2026-82209
+  
+      [ Kyle Kernick ]
+      * SECURITY REGRESSION: checksrc errors and failing test case for
+        CVE-2026-8927 (LP #2167779)
+        - debian/patches/CVE-2026-6429.patch: Fix indentation to fix
+          autopkgtests in lib/transfer.c.
+        - debian/patches/CVE-2026-8458.patch: Wrap long lines and fix
+          indentation to fix autopkgtests in lib/curl_sasl.c.
+        - debian/patches/CVE-2026-8932.patch: Wrap long lines to fix
+          autopkgtests in lib/url.c, lib/vtls/nss.c, and lib/vtls/openssl.c.
+        - debian/patches/CVE-2026-8927.patch: Fix failing test
+  
+     -- Charles Cochran <charles.cochran@canonical.com>  Fri, 18 Sep 2026 11:47:53 -0400
+  
+    curl (7.81.0-1ubuntu1.27) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Authentication Bypass in connection reuse.
+        - debian/patches/CVE-2026-8932.patch: Fix incomplete mTLS config in
+          lib/ldap.c, ../urldata.h, ../url.c, lib/vssh/libssh.c, ../libssh2.c,
+          lib/vtls/gtls.c, ../mbedtls.c, ../openssl.c, ../schannel.c,
+          ../sectransp.c, ../vtls.c, ../nss.c, and ../wolfssl.c.
+        - CVE-2026-8932
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Fri, 21 Aug 2026 12:40:03 -0600
+  
+    curl (7.81.0-1ubuntu1.26) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Authentication Bypass by Capture-replay
+        - debian/patches/CVE-2026-11856.patch: Flush state on origin or credential
+          change in lib/http_digest.c, lib/urldata.h, lib/vauth/digest.c, and
+          lib/vauth/digest_sspi.c.
+        - CVE-2026-11856
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Tue, 18 Aug 2026 16:14:14 -0600
+  
+    curl (7.81.0-1ubuntu1.25) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Connection reuse for starttls protocols.
+        - debian/patches/CVE-2026-8286.patch: When a connection is tested for
+          reuse in a transfer that may upgrade to TLS (commonly via STARTTLS),
+          the SSL configuration must match the existing connection in lib/url.c
+        - CVE-2026-8286
+      * SECURITY UPDATE: Connection reuse in SASL.
+        - debian/patches/CVE-2026-8458.patch: Fix erroneous connection reuse in
+          in lib/curl_sasl.c, lib/http_negotiate.c, lib/http_ntlm.c, lib/imap.c,
+          lib/openldap.c, and lib/pop3.c
+        - CVE-2026-8458
+      * SECURITY UPDATE: Cookie injection in is_public_suffix.
+        - debian/patches/CVE-2026-8924.patch: Trim trailing dots when checking
+          PSL in lib/cookie.c.
+        - CVE-2026-8924
+      * SECURITY UPDATE: Double-free in gsasl.
+        - debian/patches/CVE-2026-8925.patch: Require libgasl 1.6.0 to handle
+          NULL argument in lib/vauth/gsasl.c.
+        - CVE-2026-8925
+      * SECURITY UPDATE: Information disclosure in libcurl
+        - debian/patches/CVE-2026-8927.patch: Detect if proxy is not the same as
+          previous and flush state in lib/url.c and lib/urldata.h.
+        - CVE-2026-8927
+      * SECURITY UPDATE: Man-in-the-middle in libcurl.
+        - debian/patches/CVE-2026-9547.patch: Reject host key mismatches in
+          in lib/vssh/libssh.c
+        - CVE-2026-9547
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Mon, 29 Jun 2026 11:21:28 -0600
+  
+    curl (7.81.0-1ubuntu1.24) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: connection reuse ignores TLS requirement
+        - debian/patches/CVE-2026-4873.patch: do not reuse a non-tls starttls
+          connection if new requires TLS in lib/url.c.
+        - CVE-2026-4873
+      * SECURITY UPDATE: wrong reuse of HTTP Negotiate connection
+        - debian/patches/CVE-2026-5545.patch: improve connection reuse on
+          negotiate in lib/url.c.
+        - CVE-2026-5545
+      * SECURITY UPDATE: wrong reuse of SMB connection
+        - debian/patches/CVE-2026-5773.patch: disable connection reuse for
+          SMB(S) in lib/smb.c.
+        - CVE-2026-5773
+      * SECURITY UPDATE: proxy credentials leak over redirect-to proxy
+        - debian/patches/CVE-2026-6253.patch: clear the proxy credentials as
+          well on port or scheme change in lib/transfer.*, tests/*.
+        - CVE-2026-6253
+      * SECURITY UPDATE: stale custom cookie host causes cookie leak
+        - debian/patches/CVE-2026-6276.patch: move cookiehost to struct
+          SingleRequest in lib/http.c, lib/url.c, lib/urldata.h, tests/*.
+        - CVE-2026-6276
+      * SECURITY UPDATE: netrc credential leak with reused proxy connection
+        - debian/patches/CVE-2026-6429-pre1.patch: prevent secure schemes
+          pushed over insecure connections in lib/http2.c.
+        - debian/patches/CVE-2026-6429-pre2.patch: same origin tests in
+          lib/http2.c, lib/urlapi-int.h, lib/urlapi.c.
+        - debian/patches/CVE-2026-6429.patch: clear credentials better on
+          redirect in lib/transfer.c, tests/*.
+        - CVE-2026-6429
+      * SECURITY UPDATE: cross-proxy Digest auth state leak
+        - debian/patches/CVE-2026-7168.patch: clear proxy auth properties when
+          switching in lib/setopt.c, lib/vauth/vauth.h, tests/*.
+        - CVE-2026-7168
+      * debian/rules: run test suite with extra debugging information.
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 29 Apr 2026 07:35:43 -0400
+  
+    curl (7.81.0-1ubuntu1.23) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: bad reuse of HTTP Negotiate connection
+        - debian/patches/CVE-2026-1965-1.patch: fix reuse of connections using
+          HTTP Negotiate in lib/url.c.
+        - debian/patches/CVE-2026-1965-2.patch: fix copy and paste
+          url_match_auth_nego mistake in lib/url.c.
+        - CVE-2026-1965
+      * SECURITY UPDATE: token leak with redirect and netrc
+        - debian/patches/CVE-2026-3783.patch: only send bearer if auth is
+          allowed in lib/http.c, tests/data/Makefile.inc, tests/data/test2006.
+        - CVE-2026-3783
+      * SECURITY UPDATE: wrong proxy connection reuse with credentials
+        - debian/patches/CVE-2026-3784.patch: add additional tests in
+          lib/url.c.
+        - CVE-2026-3784
+      * SECURITY UPDATE: netrc and default credential leak
+        - debian/patches/CVE-2025-0167.patch: 'default' with no credentials is
+          not a match in lib/netrc.c, tests/data/Makefile.inc,
+          tests/data/test486.
+        - CVE-2025-0167
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Tue, 10 Mar 2026 14:25:36 -0400
+  
+  libsasl2-2 (built from cyrus-sasl2) updated from 2.1.27+dfsg2-3ubuntu1.2 to 2.1.27+dfsg2-3ubuntu1.4:
+  
+    cyrus-sasl2 (2.1.27+dfsg2-3ubuntu1.4) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: NULL pointer dereference in SCRAM plugin
+        - debian/patches/CVE-2026-132138.patch: SCRAM Fix: Exception when server
+          does not support channel binding in plugins/scram.c.
+        - CVE-2026-132138
+  
+     -- John Breton <john.breton@canonical.com>  Wed, 02 Dec 2026 11:45:39 -0500
+  
+    cyrus-sasl2 (2.1.27+dfsg2-3ubuntu1.3) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Buffer overflow
+        - debian/patches/CVE-2026-107161.patch: recompute the buffer size after
+          DIGEST-MD5 quoting in add_to_challenge() in plugins/digestmd5.c.
+        - CVE-2026-107161
+  
+     -- John Breton <john.breton@canonical.com>  Mon, 30 Nov 2026 16:31:28 +0200
+  
+  dnsmasq-base (built from dnsmasq) updated from 2.90-0ubuntu0.22.04.1 to 2.91-0ubuntu0.22.04.2:
+  
+    dnsmasq (2.91-0ubuntu0.22.04.2) jammy; urgency=medium
+  
+      * Fix infinite loop when handling second PXE-proxy request (LP: #2166430)
+        - d/p/lp2166430-avoid-infinite-loop-when-handling-second-pxe-request.patch
+  
+     -- Guilherme Puida Moreira <guilherme.moreira@canonical.com>  Thu, 10 Sep 2026 14:46:08 -0300
+  
+    dnsmasq (2.91-0ubuntu0.22.04.1) jammy; urgency=medium
+  
+      * New upstream release 2.91 (LP: #2138412, #2026757)
+        - Security fixes:
+          + Fix out-of-bounds heap read in order_qsort() (potential SIGSEGV).
+          + Fix buffer overflow with overly long lease-change script names.
+        - Bug fixes:
+          + Fix crash when no upstream servers are defined.
+          + Fix erroneous "DNSSEC validated" state with non-DNSSEC upstream servers.
+          + Fix TFTP off-by-2 bug.
+          + Fix handling of EDNS0 UDP packet sizes.
+          + Improve behaviour with non-responsive upstream TCP DNS servers.
+          + Improve handling of truncated upstream answers.
+        - New features:
+          + Implement DNS-0x20 encoding (--do-0x20-encode, default off).
+          + Add --dhcp-option-pxe for PXE-only DHCP options, including proxy mode.
+          + Support PXE proxy-DHCP and DHCP-relay simultaneously.
+          + Set --fast-dns-retries by default when DNSSEC is enabled.
+        - d/patches: Refresh all patches to apply on top of new upstream version.
+      * d/patches/CVE-*: add Origin headers.
+      * d/tests: Backport autopkgtests from Questing.
+  
+     -- Guilherme Puida Moreira <guilherme.moreira@canonical.com>  Fri, 07 Aug 2026 10:25:13 -0300
+  
+    dnsmasq (2.90-0ubuntu0.22.04.4) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Buffer overflow in log_query.
+        - debian/patches/CVE-2026-12725.patch: Account for the "not supported"
+          string in logs, and add checks to catch overflow in src/cache.c and
+          src/dnssec.c
+        - CVE-2026-12725
+      * SECURITY UPDATE: Buffer OOB read in find_soa.
+        - debian/patches/CVE-2026-12969.patch: change the extrabytes argument
+          from 0 to 10 in src/rfc1035.c
+        - CVE-2026-12969
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Mon, 13 Jul 2026 16:13:19 -0600
+  
+    dnsmasq (2.90-0ubuntu0.22.04.3) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Heap buffer overflow on malicious caches in DNS
+        forwarding.
+        - debian/patches/CVE-2026-2291.patch: Expand char name size in
+          src/dnsmasq.h.
+        - CVE-2026-2291
+      * SECURITY UPDATE: NSEC bitmap parsing infinite loop
+        - debian/patches/CVE-2026-4890.patch: Correct erroneous iteration index
+          in src/dnssec.c
+        - CVE-2026-4890
+      * SECURITY UPDATE: Unbounded length field in RRSIG packets.
+        - debian/patches/CVE-2026-4891.patch: Validate rdlen in src/dnssec.c
+        - CVE-2026-4891
+      * SECURITY UPDATE: Buffer overflow in create_helper
+        - debian/patches/CVE-2026-4892.patch: Add upper bound to for loop in
+          src/helper.c
+        - CVE-2026-4892
+      * SECURITY UPDATE: Erroneous client subnet validation
+        - debian/patches/CVE-2026-4893.patch: Fixed length passed to check_source
+          in src/forward.c
+        - CVE-2026-4893
+      * SECURITY UPDATE: Buffer overflow in extract_addresses.
+        - debian/patches/CVE-2026-5172.patch: Check index after extracting name
+          in src/rfc1035.c
+        - CVE-2026-5172
+      * This update does not include the changes from 2.90-0ubuntu0.22.04.2.
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Wed, 29 Apr 2026 13:56:04 -0600
+  
+  libpcap0.8 (built from libpcap) updated from 1.10.1-4ubuntu1.22.04.1 to 1.10.1-4ubuntu1.22.04.3:
+  
+    libpcap (1.10.1-4ubuntu1.22.04.3) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: out-of-bounds read and write in pcap_ether_aton()
+        - debian/patches/CVE-2025-11961-pre1.patch: Fix ARCnet address parsing. in
+          gencode.c, nametoaddr.c, nametoaddr.h.
+        - debian/patches/CVE-2025-11961.patch: CVE-2025-11961: Fix OOBR and OOBW in
+          pcap_ether_aton(). in gencode.c, nametoaddr.c.
+        - CVE-2025-11961
+      * SECURITY UPDATE: out-of-bounds read in BPF interpreter
+        - debian/patches/CVE-2026-31912.patch: CVE-2026-31912: Mind the program
+          bounds in pcap_offline_filter(). in bpf_filter.c, dlpisubs.c, pcap-bpf.c,
+          pcap-bt-linux.c, pcap-bt-monitor-linux.c, pcap-dag.c, pcap-dbus.c, pcap-
+          dpdk.c, pcap-int.h, pcap-linux.c, pcap-netfilter-linux.c, pcap-netmap.c,
+          pcap-npf.c, pcap-rdmasniff.c, pcap-snf.c, pcap-usb-linux.c, pcap.c,
+          pcap_offline_filter.3pcap, savefile.c, pcap-airpcap.c, pcap-dos.c, pcap-
+          enet.c, pcap-nit.c, pcap-pf.c, pcap-septel.c, pcap-snit.c, pcap-snoop.c,
+          pcap-tc.c.
+        - CVE-2026-31912
+      * SECURITY UPDATE: abort on invalid opcode in BPF interpreter
+        - debian/patches/CVE-2026-31911.patch: CVE-2026-31911: Fail opcodes safely
+          in the BPF interpreter. in bpf_filter.c.
+        - CVE-2026-31911
+      * SECURITY UPDATE: division by zero in BPF interpreter
+        - debian/patches/CVE-2026-6244.patch: CVE-2026-6244: Avoid division by zero
+          via pcap_offline_filter(). in bpf_filter.c.
+        - CVE-2026-6244
+      * SECURITY UPDATE: infinite loop in BPF interpreter
+        - debian/patches/CVE-2026-6554.patch: CVE-2026-6554: Limit "ja L" looping in
+          pcap_offline_filter(). in bpf_filter.c.
+        - CVE-2026-6554
+      * SECURITY UPDATE: memory leak in rpcapd
+        - debian/patches/CVE-2026-18313.patch: CVE-2026-18313: Fix a memory leak in
+          rpcapd. in rpcapd/daemon.c.
+        - CVE-2026-18313
+      * SECURITY UPDATE: out-of-bounds read in rpcap client
+        - debian/patches/CVE-2026-18238.patch: CVE-2026-18238: Fix RPCAP_MSG_PACKET
+          validation. in pcap-rpcap.c.
+        - CVE-2026-18238
+  
+     -- John Breton <john.breton@canonical.com>  Wed, 25 Nov 2026 13:30:36 -0500
+  
+    libpcap (1.10.1-4ubuntu1.22.04.2) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Buffer overflow
+        - debian/patches/CVE-2026-0799.patch: validate the scratch memory register
+          index in bpf_filter() and reject packets with an out-of-range index
+        - CVE-2026-0799
+  
+     -- Nishit Majithia <nishit.majithia@canonical.com>  Fri, 25 Sep 2026 11:31:56 +0530
+  
+  libnm0, network-manager (built from network-manager) updated from 1.36.6-0ubuntu2.2 to 1.36.6-0ubuntu2.6:
+  
+    network-manager (1.36.6-0ubuntu2.6) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Whoopsie D-Bus policy granting excessive privileges
+        (LP: #2164789)
+        - d/p/Provide-access-to-some-of-NM-s-interfaces-to-whoopsie.patch:
+          Drop this patch, as it is not needed.
+        - CVE-2026-127930
+  
+     -- Charles Cochran <charles.cochran@canonical.com>  Mon, 16 Nov 2026 16:10:28 -0500
+  
+    network-manager (1.36.6-0ubuntu2.5) jammy; urgency=medium
+  
+      * Backport Connectivity-check.ubuntu.com URI fix LP: #2148643              
+        - Adding a dot works to reduce the number of DNS requests, but has a side
+          effect of breaking captive portals and transparent proxies/firewalls.
+          the same URI is passed as get parameter.
+          The risk of having the DNS flooding is mitigated by a systemd fix, so the  
+          side effect remains to have 2 DNS queries instead of one        
+  
+     -- Gianfranco Costamagna <locutusofborg@debian.org>  Thu, 18 Jun 2026 11:33:21 +0200
+  
+    network-manager (1.36.6-0ubuntu2.4) jammy; urgency=medium
+  
+      * d/p/lp2126573-n-dhcp4-do-not-set-ciaddr-in-discover-state.patch:
+        do not set ciaddr in DISCOVER state (LP: #2126573)
+  
+     -- Guilherme Puida Moreira <guilherme.moreira@canonical.com>  Thu, 19 Mar 2026 09:34:33 -0300
+  
+    network-manager (1.36.6-0ubuntu2.3) jammy; urgency=medium
+  
+      [ Serge Hallyn ]
+      * debian/tests/control: add apparmor to nm Depends (LP: #2142407)
+  
+      [ Mitchell Augustin ]
+      * Show incorrect password re-entry prompt for WPA3 networks (LP: #2122458)
+  
+     -- Serge Hallyn <serge@hallyn.com>  Wed, 25 Feb 2026 19:54:22 -0600
+  
+  libnghttp2-14 (built from nghttp2) updated from 1.43.0-1ubuntu0.2 to 1.43.0-1ubuntu0.5:
+  
+    nghttp2 (1.43.0-1ubuntu0.5) jammy-security; urgency=medium
+  
+      * SECURITY REGRESSION: nghttpx stalls CONNECT tunnels (LP: #2175561)
+        - debian/patches/CVE-2026-58055.patch: updated to properly initialize
+          new variables.
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 02 Dec 2026 07:42:41 -0500
+  
+    nghttp2 (1.43.0-1ubuntu0.4) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: HTTP request/response smuggling issue
+        - debian/patches/CVE-2026-58055-pre1.patch: nghttpx: Remove trailing white
+          spaces from HTTP/1.1 fields in src/shrpx-unittest.cc,
+          src/shrpx_downstream.h, src/shrpx_http_downstream_connection.cc,
+          src/shrpx_https_upstream.cc, src/util.cc, src/util.h, src/util_test.cc,
+          src/util_test.h.
+        - debian/patches/CVE-2026-58055-pre2.patch: nghttpx: Stricter transfer-
+          encoding checks in integration-tests/nghttpx_http1_test.go, src/http2.cc,
+          src/http2.h, src/http2_test.cc, src/http2_test.h, src/shrpx-unittest.cc,
+          src/shrpx_downstream.cc, src/shrpx_http_downstream_connection.cc,
+          src/shrpx_https_upstream.cc.
+        - debian/patches/CVE-2026-58055.patch: nghttpx: Tighten up CONNECT and HTTP
+          Upgrade handling in src/shrpx_downstream.cc, src/shrpx_downstream.h,
+          src/shrpx_http2_upstream.cc, src/shrpx_http_downstream_connection.cc,
+          src/shrpx_http_downstream_connection.h, src/shrpx_https_upstream.cc.
+        - CVE-2026-58055
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Tue, 30 Jun 2026 13:21:48 -0400
+  
+    nghttp2 (1.43.0-1ubuntu0.3) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: Denial of service through assertion failure.
+        - debian/patches/CVE-2026-27135-pre1.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - debian/patches/CVE-2026-27135-pre2.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - debian/patches/CVE-2026-27135.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - debian/patches/CVE-2026-27135-post1.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - CVE-2026-27135
+  
+     -- Hlib Korzhynskyy <hlib.korzhynskyy@canonical.com>  Tue, 28 Apr 2026 16:49:21 -0230
+  
+  openvpn (built from openvpn) updated from 2.5.11-0ubuntu0.22.04.1 to 2.5.11-0ubuntu0.22.04.6:
+  
+    openvpn (2.5.11-0ubuntu0.22.04.6) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: impersonation via certificate subject field
+        - debian/patches/CVE-2026-84790.patch: Check for null-bytes in certificate
+          subjects in src/openvpn/ssl_verify_mbedtls.c,
+          src/openvpn/ssl_verify_openssl.c.
+        - CVE-2026-84790
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 14 Oct 2026 12:14:18 -0400
+  
+    openvpn (2.5.11-0ubuntu0.22.04.5) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: use-after-free in TLS Session Handling
+        - debian/patches/CVE-2026-84471.patch: Move check_session_buf_not_used
+          method into the method that free the buffer in src/openvpn/ssl.c.
+        - CVE-2026-84471
+      * SECURITY UPDATE: DoS via crafted inputs
+        - debian/patches/CVE-2026-84732-pre1.patch: reliable: retransmit if 3
+          follow-up ACKs are received in src/openvpn/reliable.c,
+          src/openvpn/reliable.h.
+        - debian/patches/CVE-2026-84732-1.patch: Avoid unbounded reliable TLS
+          timeout in src/openvpn/options.c, src/openvpn/reliable.c,
+          src/openvpn/reliable.h.
+        - debian/patches/CVE-2026-84732-2.patch: Ignore acks for packets that cannot
+          be outstanding in src/openvpn/reliable.c, src/openvpn/reliable.h,
+          tests/unit_tests/openvpn/test_packet_id.c.
+        - CVE-2026-84732
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 23 Sep 2026 13:56:44 -0400
+  
+    openvpn (2.5.11-0ubuntu0.22.04.4) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: metadata buffer leak
+        - debian/patches/CVE-2026-12932.patch: Clean up metadata handling in
+          tls_crypt_v2_extract_client_key in src/openvpn/ssl.h,
+          src/openvpn/ssl_common.h, src/openvpn/ssl.c, src/openvpn/tls_crypt.c,
+          tests/unit_tests/openvpn/Makefile.am,
+          tests/unit_tests/openvpn/test_tls_crypt.c.
+        - CVE-2026-12932
+      * SECURITY UPDATE: ack_write_buf use after free
+        - debian/patches/CVE-2026-12996.patch: Fix ack_write_buf use after free in
+          src/openvpn/ssl.c.
+        - CVE-2026-12996
+      * SECURITY UPDATE: DoS via memory leak with valid tls-crypt-v2 client key
+        - debian/patches/CVE-2026-13698.patch: Ensure tls-crypt keys are not setup
+          twice in src/openvpn/ssl.h, src/openvpn/tls_crypt.c.
+        - CVE-2026-13698
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 08 Jul 2026 07:26:58 -0400
+  
+    openvpn (2.5.11-0ubuntu0.22.04.3) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: server ASSERT() via malformed packet
+        - debian/patches/CVE-2026-35058.patch: avoid interpreting opcode as
+          part of WKc in src/openvpn/tls_crypt.c,
+          tests/unit_tests/openvpn/test_tls_crypt.c.
+        - CVE-2026-35058
+      * SECURITY UPDATE: race condition in TLS handshake
+        - debian/patches/CVE-2026-40215-pre1.patch: double check that we do not
+          use a freed buffer when freeing a session in src/openvpn/ssl.c.
+        - debian/patches/CVE-2026-40215-pre2.patch: do not check key_state
+          buffers that are in S_UNDEF state in src/openvpn/ssl.c.
+        - debian/patches/CVE-2026-40215-pre3.patch: fix
+          check_session_buf_not_used using wrong index in src/openvpn/ssl.c.
+        - debian/patches/CVE-2026-40215.patch: ensure that buffer of freed
+          session are not used in src/openvpn/ssl.c.
+        - CVE-2026-40215
+      * Updated expired test certs
+        - debian/patches/renew-test-certs.patch
+        - debian/source/include-binaries: add sample/sample-keys/client.p12.
+  
+     -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Thu, 23 Apr 2026 09:28:58 -0400
+  
+  libslang2 (built from slang2) updated from 2.3.2-5build4 to 2.3.2-5ubuntu0.1:
+  
+    slang2 (2.3.2-5ubuntu0.1) jammy-security; urgency=medium
+  
+      * SECURITY UPDATE: out-of-bounds read
+        - debian/patches/CVE-2023-45929.patch: add a bounds check so a corrupt
+          terminfo file cannot make _pSLtt_tigetstr() read past the end of the
+          string table.
+        - CVE-2023-45929
+      * Thanks to John E. Davis for the upstream fix.
+  
+     -- Shishir Subedi <shishir.subedi@canonical.com>  Fri, 27 Nov 2026 11:19:22 +0545
+  
 2026-03-09 network-manager 1.36.6-16
 
   [ Guilherme Puida <guilherme.moreira@canonical.com> ]
