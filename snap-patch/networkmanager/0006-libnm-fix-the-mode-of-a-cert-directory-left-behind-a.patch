@@ -1,0 +1,43 @@
+From 9abee8be47785a6cdd4997690ebd6ff850206e26 Mon Sep 17 00:00:00 2001
+From: Chris Bainbridge <chris.bainbridge@canonical.com>
+Date: Mon, 7 Dec 2026 08:52:04 +0000
+Subject: [PATCH 6/6] libnm: fix the mode of a cert directory left behind as
+ 0600
+
+Until the previous commit nm_utils_copy_cert_as_user() created
+/run/NetworkManager/cert with mode 0600. The directory is on a tmpfs
+and outlives a NetworkManager upgrade within the same boot (for the
+network-manager snap: any refresh), so after the upgrade mkdir() fails
+with EEXIST, the directory keeps the old mode and the mkstemp() that
+follows still fails with EACCES for a caller without
+CAP_DAC_OVERRIDE, until the next reboot.
+
+Set the mode when the directory already exists. Only root can create
+entries in /run/NetworkManager, so the existing entry is the one an
+earlier NetworkManager made; any failure still surfaces as the
+mkstemp() error below.
+---
+ src/libnm-core-impl/nm-utils.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/libnm-core-impl/nm-utils.c b/src/libnm-core-impl/nm-utils.c
+index c2a2cde..e025963 100644
+--- a/src/libnm-core-impl/nm-utils.c
++++ b/src/libnm-core-impl/nm-utils.c
+@@ -6485,7 +6485,12 @@ nm_utils_copy_cert_as_user(const char *filename, const char *user, GError **erro
+     nm_str_buf_destroy(&info.output_buffer);
+     nm_str_buf_destroy(&info.error_buffer);
+ 
+-    mkdir(RUN_CERT_DIR, 0700);
++    /* A version that created the directory 0600 may have run earlier in
++     * this boot (for example before a snap refresh); without the execute
++     * bit, mkstemp() below fails unless the caller has CAP_DAC_OVERRIDE.
++     * Fix the mode of an existing directory too. */
++    if (mkdir(RUN_CERT_DIR, 0700) != 0 && errno == EEXIST)
++        (void) chmod(RUN_CERT_DIR, 0700);
+     fd = mkstemp(dst_path);
+     if (fd < 0) {
+         g_set_error_literal(error,
+-- 
+2.53.0
+

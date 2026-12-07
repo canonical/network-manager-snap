@@ -1,0 +1,74 @@
+From 9918e89c23ef9e9209f0d8bd3766fd92dfff5c26 Mon Sep 17 00:00:00 2001
+From: Chris Bainbridge <chris.bainbridge@canonical.com>
+Date: Mon, 7 Dec 2026 08:52:04 +0000
+Subject: [PATCH 4/6] nm-std-utils: drop supplementary groups instead of
+ initgroups()
+
+nm_utils_set_effective_user() uses initgroups() to give the helper the
+target user's supplementary groups before it drops to the user's uid.
+Its callers, the read-file-as-user commands of nm-libnm-helper (VPN
+plugins, via nm_utils_copy_cert_as_user()) and nm-daemon-helper
+(802.1X, via nm_utils_read_private_files()), then read one file with
+those credentials.
+
+initgroups() calls setgroups() with a group list. snapd's seccomp
+policy for a snap without system-usernames allows no setgroups() at
+all, so inside the network-manager snap the helper failed with
+
+  failed to reset supplementary group list to 1000: 1 (Operation not
+  permitted)
+
+and no private connection with certificate files could be activated.
+
+Clear the supplementary group list instead, and skip the call when the
+list is already empty, as it is for NetworkManager running as a root
+system service: the credentials that result are the same, and no
+setgroups() reaches seccomp, so this works with snapd's policy as it
+is. If the list is not empty and cannot be cleared, fail as before
+rather than keep the caller's groups.
+
+This is a behaviour change: a file the user can read only through a
+supplementary group (for example a key in a directory shared through
+a group) is now refused. It fails closed, and the certificates and
+keys a profile refers to are normally the user's own or world-readable.
+---
+ src/libnm-std-aux/nm-std-utils.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/src/libnm-std-aux/nm-std-utils.c b/src/libnm-std-aux/nm-std-utils.c
+index ef0e445..a6f59e5 100644
+--- a/src/libnm-std-aux/nm-std-utils.c
++++ b/src/libnm-std-aux/nm-std-utils.c
+@@ -103,6 +103,7 @@ bool
+ nm_utils_set_effective_user(const char *user, char *errbuf, size_t errbuf_len)
+ {
+     struct passwd *pwentry;
++    int            ngroups;
+     int            errsv;
+     char           error[1024];
+ 
+@@ -133,12 +134,18 @@ nm_utils_set_effective_user(const char *user, char *errbuf, size_t errbuf_len)
+         return false;
+     }
+ 
+-    if (initgroups(user, pwentry->pw_gid) != 0) {
++    /* Drop the supplementary groups instead of taking the target user's
++     * with initgroups(): the callers only read one file with the user's
++     * uid and primary gid. initgroups() needs setgroups() with a group
++     * list, which snapd's seccomp policy denies. When the list is already
++     * empty (a root system service), do not call setgroups() at all:
++     * snapd's default policy denies even setgroups(0, NULL). */
++    ngroups = getgroups(0, NULL);
++    if (ngroups < 0 || (ngroups > 0 && setgroups(0, NULL) != 0)) {
+         errsv = errno;
+         snprintf(errbuf,
+                  errbuf_len,
+-                 "failed to reset supplementary group list to %u: %d (%s)\n",
+-                 pwentry->pw_gid,
++                 "failed to drop supplementary group list: %d (%s)\n",
+                  errsv,
+                  _nm_strerror_r(errsv, error, sizeof(error)));
+         return false;
+-- 
+2.53.0
+
