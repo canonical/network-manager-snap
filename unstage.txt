@@ -38,7 +38,6 @@ libpolkit-agent-1-0
 libpolkit-backend-1-0
 libpolkit-gobject-1-0
 libreadline7
-libsasl2-modules-db
 libsqlite3-0
 libssl1.1
 libtasn1-6
