@@ -375,6 +375,7 @@ parts:
         - usr/share/doc/libroken18-heimdal/changelog.*
         - usr/share/doc/librtmp1/changelog.*
         - usr/share/doc/libsasl2-2/changelog.*
+        - usr/share/doc/libsasl2-modules-db/changelog.*
         - usr/share/doc/libslang2/changelog.*
         - usr/share/doc/libssh-4/changelog.*
         - usr/share/doc/libteamdctl0/changelog.*
