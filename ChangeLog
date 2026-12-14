@@ -1,3 +1,393 @@
+2026-12-14 network-manager 1.22.10-32
+
+  [ Changes in primed packages ]
+  
+  libsasl2-modules-db (2.1.27+dfsg-2ubuntu0.1+esm2): new primed package
+  
+  libbrotli1 (built from brotli) updated from 1.0.7-6ubuntu0.1 to 1.0.7-6ubuntu0.1+esm1:
+  
+    brotli (1.0.7-6ubuntu0.1+esm1) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: DoS or code exec via buffer overflow
+        - debian/patches/CVE-2026-111497.patch: Detect and report invalid stream
+          earlier. in c/dec/decode.c, c/include/brotli/decode.h.
+        - CVE-2026-111497
+  
+     -- Leonidas Da Silva Barbosa <leo.barbosa@canonical.com>  Mon, 26 Oct 2026 17:34:39 -0300
+  
+  libcurl3-gnutls (built from curl) updated from 7.68.0-1ubuntu2.25 to 7.68.0-1ubuntu2.25+esm10:
+  
+    curl (7.68.0-1ubuntu2.25+esm10) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Credential exposure to an HTTP proxy in CONNECT.
+        - debian/patches/CVE-2026-86414.patch: do not react to 401 responses to a
+          CONNECT request in lib/http_proxy.c.
+        - CVE-2026-86414
+      * SECURITY UPDATE: Command injection in IMAP APPEND with CURLOPT_CRLF.
+        - debian/patches/CVE-2026-87864.patch: reject APPEND when CRLF conversion
+          is enabled, as it makes the upload size unknown in lib/imap.c.
+        - CVE-2026-87864
+      * SECURITY UPDATE: Use after free in FTP wildcard matching.
+        - debian/patches/CVE-2026-92388-1.patch: stop overwriting set.write_func
+          and set.out in lib/sendf.c, lib/ftp.h, lib/ftp.c, lib/ftplistparser.c,
+          lib/ftplistparser.h.
+        - debian/patches/CVE-2026-92388-2.patch: only use the list parser in the
+          CURLWC_MATCHING state in lib/ftplistparser.c.
+        - CVE-2026-92388
+      * SECURITY UPDATE: Information exposure from TFTP transfer direction
+        confusion.
+        - debian/patches/CVE-2026-92389.patch: return CURLE_TFTP_ILLEGAL when a
+          server response does not match the transfer direction in lib/tftp.c.
+        - CVE-2026-92389
+      * SECURITY UPDATE: Stack overflow from deeply nested MIME structures.
+        - debian/patches/CVE-2026-92391.patch: free MIME handles non-recursively in
+          curl_mime_free in lib/mime.c.
+        - CVE-2026-92391
+      * SECURITY UPDATE: Credential exposure in CURLINFO_EFFECTIVE_URL.
+        - debian/patches/CVE-2026-94266.patch: return a copy of the URL without
+          credentials for CURLINFO_EFFECTIVE_URL in lib/getinfo.c, lib/transfer.c,
+          lib/url.c, lib/urldata.h.
+        - CVE-2026-94266
+  
+     -- Charles Cochran <charles.cochran@canonical.com>  Mon, 12 Oct 2026 18:12:32 -0400
+  
+    curl (7.68.0-1ubuntu2.25+esm9) focal-security; urgency=medium
+  
+      [ Charles Cochran ]
+      * SECURITY UPDATE: Use after free in HTTP/2 server push.
+        - debian/patches/CVE-2026-18924.patch: make server push transfers
+          inherit share from parent in lib/http2.c.
+        - CVE-2026-18924
+      * SECURITY UPDATE: Public key pinning bypass.
+        - debian/patches/CVE-2026-80230.patch: require server cert if public
+          key pinned in lib/vtls/openssl.c.
+        - CVE-2026-80230
+      * SECURITY UPDATE: Cookie injection for public suffix domains.
+        - debian/patches/CVE-2026-82209.patch: ensure cookies set for an exact
+          PSL domain are host-only in lib/cookie.c, tests/data/test1136.
+        - CVE-2026-82209
+  
+      [ Kyle Kernick ]
+      * SECURITY REGRESSION: checksrc errors and failing test case for
+        CVE-2026-8927 (LP #2167779)
+        - debian/patches/CVE-2026-8458.patch: Wrap long lines to fix
+          autopkgtests in lib/curl_sasl.c.
+        - debian/patches/CVE-2026-8932.patch: Wrap long lines and fix
+          indentation to fix autopkgtests in lib/url.c, lib/vtls/mbedtls.c,
+          lib/vtls/nss.c, and lib/vtls/openssl.c.
+        - debian/patches/CVE-2026-8927.patch: Fix failing test
+  
+     -- Charles Cochran <charles.cochran@canonical.com>  Fri, 18 Sep 2026 11:48:59 -0400
+  
+    curl (7.68.0-1ubuntu2.25+esm7) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Authentication Bypass in connection reuse.
+        - debian/patches/CVE-2026-8932.patch: Fix incomplete mTLS config in
+          lib/ldap.c, ../url.c, ../urldata.h, lib/vssh/libssh.c, ../libssh2.c,
+          lib/vtls/gtls.c, ../mbedtls.c, ../openssl.c, ../sectransp.c,
+          ../vtls.c, ../nss.c, and ../wolfssl.c.
+        - CVE-2026-8932
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Fri, 21 Aug 2026 12:38:59 -0600
+  
+    curl (7.68.0-1ubuntu2.25+esm6) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Authentication Bypass by Capture-replay
+        - debian/patches/CVE-2026-11856.patch: Flush state on origin or credential
+          change in lib/http_digest.c, lib/urldata.h, lib/vauth/digest.c, and
+          lib/vauth/digest_sspi.c.
+        - CVE-2026-11856
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Tue, 18 Aug 2026 16:16:08 -0600
+  
+    curl (7.68.0-1ubuntu2.25+esm5) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Information disclosure in libcurl.
+        - debian/patches/CVE-2026-7168.patch: Clear proxy auth properties in
+          lib/setopt.c
+        - CVE-2026-7168
+      * SECURITY UPDATE: Authentication bypass in libcurl.
+        - debian/patches/CVE-2026-5545.patch: Check state of negotiate to allow
+          proper connection reuse in lib/url.c
+        - CVE-2026-5545
+      * SECURITY UPDATE: wrong reuse of SMB connection
+        - debian/patches/CVE-2026-5773.patch: disable connection reuse for
+          SMB(S) in lib/smb.c.
+        - CVE-2026-5773
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Fri, 03 Jul 2026 16:36:44 -0600
+  
+    curl (7.68.0-1ubuntu2.25+esm4) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Connection reuse for starttls protocols.
+        - debian/patches/CVE-2026-8286.patch: When a connection is tested for
+          reuse in a transfer that may upgrade to TLS (commonly via STARTTLS),
+          the SSL configuration must match the existing connection in lib/url.c
+        - CVE-2026-8286
+      * SECURITY UPDATE: Connection reuse in SASL.
+        - debian/patches/CVE-2026-8458.patch: Fix erroneous connection reuse in
+          in lib/curl_sasl.c, lib/http_negotiate.c, lib/http_ntlm.c, lib/imap.c,
+          lib/openldap.c, and lib/pop3.c
+        - CVE-2026-8458
+      * SECURITY UPDATE: Cookie injection in is_public_suffix.
+        - debian/patches/CVE-2026-8924.patch: Trim trailing dots when checking
+          PSL in lib/cookie.c.
+        - CVE-2026-8924
+      * SECURITY UPDATE: Information disclosure in libcurl
+        - debian/patches/CVE-2026-8927.patch: Detect if proxy is not the same as
+          previous and flush state in lib/url.c and lib/urldata.h.
+        - CVE-2026-8927
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Mon, 29 Jun 2026 11:28:00 -0600
+  
+    curl (7.68.0-1ubuntu2.25+esm3) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: bad reuse of HTTP Negotiate connection
+        - debian/patches/CVE-2026-1965-1.patch: fix reuse of connections using
+          HTTP Negotiate in lib/url.c.
+        - debian/patches/CVE-2026-1965-2.patch: fix copy and paste
+          url_match_auth_nego mistake in lib/url.c.
+        - CVE-2026-1965
+      * SECURITY UPDATE: token leak with redirect and netrc
+        - debian/patches/CVE-2026-3783.patch: only send bearer if auth is
+          allowed in lib/http.c, tests/data/Makefile.inc, tests/data/test2006.
+        - CVE-2026-3783
+      * SECURITY UPDATE: wrong proxy connection reuse with credentials
+        - debian/patches/CVE-2026-3784.patch: add additional tests in
+          lib/url.c.
+        - CVE-2026-3784
+  
+     -- John Breton <john.breton@canonical.com>  Thu, 12 Mar 2026 13:32:43 -0400
+  
+    curl (7.68.0-1ubuntu2.25+esm2) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: multi-threaded TSL options leak
+        - debian/patches/CVE-2025-14017.patch: call ldap_init() before setting
+          the options in lib/ldap.c
+        - CVE-2025-14017
+      * SECURITY UPDATE: ssh known_hosts validation bypass
+        - debian/patches/CVE-2025-15079.patch: set both knownhosts options to the
+          same file in lib/vssh/libssh.c
+        - CVE-2025-15079
+      * SECURITY UPDATE: improper local ssh agent authentication
+        - debian/patches/CVE-2025-15224.patch: require private key or user-agent
+          for public key auth in lib/vssh/libssh.c
+        - CVE-2025-15224
+  
+     -- Hlib Korzhynskyy <hlib.korzhynskyy@canonical.com>  Fri, 27 Feb 2026 15:00:46 -0330
+  
+  libsasl2-2 (built from cyrus-sasl2) updated from 2.1.27+dfsg-2ubuntu0.1 to 2.1.27+dfsg-2ubuntu0.1+esm2:
+  
+    cyrus-sasl2 (2.1.27+dfsg-2ubuntu0.1+esm2) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: NULL pointer dereference in SCRAM plugin
+        - debian/patches/CVE-2026-132138.patch: SCRAM Fix: Exception when server
+          does not support channel binding in plugins/scram.c.
+        - CVE-2026-132138
+  
+     -- John Breton <john.breton@canonical.com>  Wed, 02 Dec 2026 11:48:35 -0500
+  
+    cyrus-sasl2 (2.1.27+dfsg-2ubuntu0.1+esm1) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Buffer overflow
+        - debian/patches/CVE-2026-107161.patch: recompute the buffer size after
+          DIGEST-MD5 quoting in add_to_challenge() in plugins/digestmd5.c.
+        - CVE-2026-107161
+  
+     -- John Breton <john.breton@canonical.com>  Mon, 30 Nov 2026 16:33:47 +0200
+  
+  dnsmasq-base (built from dnsmasq) updated from 2.90-0ubuntu0.20.04.1 to 2.90-0ubuntu0.20.04.1+esm3:
+  
+    dnsmasq (2.90-0ubuntu0.20.04.1+esm3) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Buffer overflow in log_query.
+        - debian/patches/CVE-2026-12725.patch: Account for the "not supported"
+          string in logs, and add checks to catch overflow in src/cache.c and
+          src/dnssec.c
+        - CVE-2026-12725
+      * SECURITY UPDATE: Buffer OOB read in find_soa.
+        - debian/patches/CVE-2026-12969.patch: change the extrabytes argument
+          from 0 to 10 in src/rfc1035.c
+        - CVE-2026-12969
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Mon, 13 Jul 2026 16:14:23 -0600
+  
+    dnsmasq (2.90-0ubuntu0.20.04.1+esm2) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Heap buffer overflow on malicious caches in DNS
+        forwarding.
+        - debian/patches/CVE-2026-2291.patch: Expand char name size in
+          src/dnsmasq.h.
+        - CVE-2026-2291
+      * SECURITY UPDATE: NSEC bitmap parsing infinite loop
+        - debian/patches/CVE-2026-4890.patch: Correct erroneous iteration index
+          in src/dnssec.c
+        - CVE-2026-4890
+      * SECURITY UPDATE: Unbounded length field in RRSIG packets.
+        - debian/patches/CVE-2026-4891.patch: Validate rdlen in src/dnssec.c
+        - CVE-2026-4891
+      * SECURITY UPDATE: Buffer overflow in create_helper
+        - debian/patches/CVE-2026-4892.patch: Add upper bound to for loop in
+          src/helper.c
+        - CVE-2026-4892
+      * SECURITY UPDATE: Erroneous client subnet validation
+        - debian/patches/CVE-2026-4893.patch: Fixed length passed to check_source
+          in src/forward.c
+        - CVE-2026-4893
+      * SECURITY UPDATE: Buffer overflow in extract_addresses.
+        - debian/patches/CVE-2026-5172.patch: Check index after extracting name
+          in src/rfc1035.c
+        - CVE-2026-5172
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Wed, 29 Apr 2026 12:59:58 -0600
+  
+  libpcap0.8 (built from libpcap) updated from 1.9.1-3ubuntu1.20.04.1 to 1.9.1-3ubuntu1.20.04.1+esm1:
+  
+    libpcap (1.9.1-3ubuntu1.20.04.1+esm1) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Buffer overflow
+        - debian/patches/CVE-2026-0799.patch: validate the scratch memory register
+          index in bpf_filter() and reject packets with an out-of-range index
+        - CVE-2026-0799
+  
+     -- Nishit Majithia <nishit.majithia@canonical.com>  Fri, 25 Sep 2026 11:25:13 +0530
+  
+  libssh-4 (built from libssh) updated from 0.9.3-2ubuntu2.5+esm1 to 0.9.3-2ubuntu2.5+esm5:
+  
+    libssh (0.9.3-2ubuntu2.5+esm5) focal-security; urgency=medium
+  
+      [ Isabel Garcia Contreras ]
+      * SECURITY UPDATE: Denial of service via zero advertised channel packet size
+        - debian/patches/CVE-2026-59843-1.patch: channels: Fail when receiving max
+          packet size 0 in src/channels.c, src/messages.c.
+        - debian/patches/CVE-2026-59843-2.patch: tests: Verify zero max packet
+          size in channel open is rejected in tests/unittests/torture_channel.c.
+        - CVE-2026-59843
+      * SECURITY UPDATE: Information disclosure via ProxyCommand %r username
+        expansion
+        - debian/patches/CVE-2026-59846-pre1.patch: misc: Add function to check
+          username syntax in include/libssh/misc.h, src/misc.c,
+          tests/unittests/torture_misc.c.
+        - debian/patches/CVE-2026-59846-pre2.patch: Check any input username for
+          validity in src/config_parser.c, src/misc.c, src/options.c.
+        - debian/patches/CVE-2026-59846.patch: CVE-2026-59846 Block shell
+          metacharacters from usernames in include/libssh/priv.h, src/misc.c.
+        - CVE-2026-59846
+      * SECURITY UPDATE: Integrity downgrade via OpenSSL AES-GCM tag verification
+        - debian/patches/CVE-2026-59847-1.patch: CVE-2026-59847 libcrypto: Fix tag
+          verification of AES-GCM ciphers in src/libcrypto.c.
+        - debian/patches/CVE-2026-59847-2.patch: CVE-2026-59847 libcrypto: Fix
+          symmetric issue during encryption in src/libcrypto.c.
+        - CVE-2026-59847
+      * SECURITY UPDATE: Denial of service via SFTP responses with unknown request
+        IDs
+        - debian/patches/CVE-2026-59848-1.patch: CVE-2026-59848 sftp: handle
+          responses with unknown request IDs in include/libssh/sftp.h,
+          include/libssh/sftp_priv.h, src/sftp.c.
+        - debian/patches/CVE-2026-59848-2.patch: CVE-2026-59848 sftp: Initialize
+          sftp_request_queue ptr in sftp_free in src/sftp.c.
+        - CVE-2026-59848
+      * SECURITY UPDATE: Use-after-free via data callbacks on closed channels
+        - debian/patches/CVE-2026-59850.patch: CVE-2026-59850 channels: Avoid
+          processing DATA packets on closed channels in src/channels.c.
+        - CVE-2026-59850
+  
+     -- Kyle Kernick <kyle.kernick@canonical.com>  Fri, 13 Nov 2026 15:47:10 -0600
+  
+    libssh (0.9.3-2ubuntu2.5+esm4) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: out-of-bound read
+        - debian/patches/CVE-2026-3731.patch: correct bounds checks when querying
+          for an SFTP extension name or data in src/sftp.c.
+        - CVE-2026-3731
+  
+     -- Ian Constantin <ian.constantin@canonical.com>  Wed, 11 Mar 2026 12:19:25 +0200
+  
+    libssh (0.9.3-2ubuntu2.5+esm3) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: memory leak in key exchange
+        - debian/patches/CVE-2025-8277-1.patch: adjust packet filter to work
+          when DH-GEX is guessed wrongly in src/packet.c.
+        - debian/patches/CVE-2025-8277-2.patch: fix memory leak of unused
+          ephemeral key pair after client's wrong KEX guess in src/dh_crypto.c,
+          src/dh_key.c, src/ecdh_crypto.c, src/ecdh_gcrypt.c,
+          src/ecdh_mbedcrypto.c.
+        - debian/patches/CVE-2025-8277-3.patch: free previously allocated
+          pubkeys in src/ecdh_crypto.c, src/ecdh_gcrypt.c.
+        - debian/patches/CVE-2025-8277-4.patch: avoid leaking ecdh keys in
+          src/ecdh_mbedcrypto.c, src/wrapper.c.
+        - CVE-2025-8277
+      * SECURITY UPDATE: Improper sanitation of paths received from SCP servers
+        - debian/patches/CVE-2026-0964.patch: reject invalid paths received
+          through scp in src/scp.c.
+        - CVE-2026-0964
+      * SECURITY UPDATE: DoS via improper configuration file handling
+        - debian/patches/CVE-2026-0965.patch: do not attempt to read
+          non-regular and too large configuration files in
+          include/libssh/misc.h, include/libssh/priv.h, src/bind_config.c,
+          src/config.c, src/dh-gex.c, src/known_hosts.c, src/knownhosts.c,
+          src/misc.c, tests/unittests/torture_config.c.
+        - CVE-2026-0965
+      * SECURITY UPDATE: Buffer underflow in ssh_get_hexa() on invalid input
+        - debian/patches/CVE-2026-0966-1.patch: avoid heap buffer underflow in
+          ssh_get_hexa in src/misc.c.
+        - debian/patches/CVE-2026-0966-2.patch: test coverage for ssh_get_hexa
+          in tests/unittests/torture_misc.c.
+        - debian/patches/CVE-2026-0966-3.patch: update guided tour to use
+          SHA256 fingerprints in doc/guided_tour.dox.
+        - CVE-2026-0966
+      * SECURITY UPDATE: DoS via inefficient regular expression processing
+        - debian/patches/CVE-2026-0967.patch: avoid recursive matching (ReDoS)
+          in src/match.c, tests/unittests/torture_config.c.
+        - CVE-2026-0967
+      * SECURITY UPDATE: DoS due to malformed SFTP message
+        - debian/patches/CVE-2026-0968-1.patch: sanitize input handling in
+          sftp_parse_longname() in src/sftp.c.
+        - debian/patches/CVE-2026-0968-2.patch: reproducer for invalid longname
+          data in tests/unittests/CMakeLists.txt,
+          tests/unittests/torture_unit_sftp.c.
+        - CVE-2026-0968
+  
+     -- Hlib Korzhynskyy <hlib.korzhynskyy@canonical.com>  Tue, 17 Feb 2026 17:04:12 -0330
+  
+    libssh (0.9.3-2ubuntu2.5+esm2) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: NULL pointer dereference
+        - debian/patches/CVE-2025-8114.patch: sets rc to SSH_ERROR prior to goto
+          error in ssh_make_sessionid() of src/kex.c.
+        - CVE-2025-8114
+  
+     -- Ian Constantin <ian.constantin@canonical.com>  Wed, 29 Oct 2025 14:58:28 +0200
+  
+  libnm0, network-manager (built from network-manager) updated from 1.22.10-1ubuntu2.4 to 1.22.10-1ubuntu2.4+esm1:
+  
+    network-manager (1.22.10-1ubuntu2.4+esm1) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Whoopsie D-Bus policy granting excessive privileges
+        (LP: #2164789)
+        - d/p/Provide-access-to-some-of-NM-s-interfaces-to-whoopsie.patch:
+          Drop this patch, as it is not needed.
+        - CVE-2026-127930
+  
+     -- Charles Cochran <charles.cochran@canonical.com>  Mon, 16 Nov 2026 16:10:47 -0500
+  
+  libnghttp2-14 (built from nghttp2) updated from 1.40.0-1ubuntu0.3 to 1.40.0-1ubuntu0.3+esm1:
+  
+    nghttp2 (1.40.0-1ubuntu0.3+esm1) focal-security; urgency=medium
+  
+      * SECURITY UPDATE: Denial of service through assertion failure.
+        - debian/patches/CVE-2026-27135-pre1.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - debian/patches/CVE-2026-27135-pre2.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - debian/patches/CVE-2026-27135.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - debian/patches/CVE-2026-27135-post1.patch: Add iframe->state ==
+          NGHTTP2_IB_IGN_ALL checks in lib/nghttp2_session.c.
+        - CVE-2026-27135
+  
+     -- Hlib Korzhynskyy <hlib.korzhynskyy@canonical.com>  Tue, 28 Apr 2026 17:49:17 -0230
+  
 2025-09-25 network-manager 1.22.10-31
 
   [ Lukas Märdian <slyon@ubuntu.com> ]
