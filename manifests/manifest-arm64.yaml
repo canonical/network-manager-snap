@@ -1,9 +1,9 @@
 snapcraft-version: 8.14.5
-snapcraft-started-at: '2026-12-14T15:41:46.402114Z'
+snapcraft-started-at: '2026-12-16T11:30:08.823717Z'
 snapcraft-os-release-id: ubuntu
 snapcraft-os-release-version-id: '20.04'
 name: network-manager
-version: 1.22.10-32
+version: 1.22.10-33
 summary: Network Manager
 description: |
   NetworkManager is a system network service that manages your network
@@ -129,8 +129,8 @@ parts:
     - docbook-xml=4.5-9
     - docbook-xsl=1.79.1+dfsg-2
     - docbook=4.5-6
-    - dpkg-dev=1.19.7ubuntu3.2
-    - dpkg=1.19.7ubuntu3.2
+    - dpkg-dev=1.19.7ubuntu3.2+esm1
+    - dpkg=1.19.7ubuntu3.2+esm1
     - e2fsprogs=1.45.5-2ubuntu1.2
     - fakeroot=1.24-1
     - fdisk=2.34-0.1ubuntu9.6+esm1
@@ -207,7 +207,7 @@ parts:
     - libdbus-glib-1-dev=0.110-5fakssync1
     - libdebconfclient0=0.251ubuntu1
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
-    - libdpkg-perl=1.19.7ubuntu3.2
+    - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
     - libelf1=0.176-1.1ubuntu0.1
     - libencode-locale-perl=1.05-1
@@ -413,7 +413,7 @@ parts:
     - libyaml-dev=0.2.2-1
     - libyaml-perl=1.30-1ubuntu0.20.04.1~esm1
     - libzstd1=1.4.4+dfsg-3ubuntu0.1
-    - linux-libc-dev=5.4.0-248.268
+    - linux-libc-dev=5.4.0-249.269
     - lockfile-progs=0.1.18
     - login=1:4.8.1-1ubuntu5.20.04.5+esm1
     - logsave=1.45.5-2ubuntu1.2
@@ -434,7 +434,7 @@ parts:
     - openssl=1.1.1f-1ubuntu2.24+esm6
     - optipng=0.7.7-1
     - passwd=1:4.8.1-1ubuntu5.20.04.5+esm1
-    - patch=2.7.6-6ubuntu0.1~esm1
+    - patch=2.7.6-6ubuntu0.1~esm2
     - perl-base=5.30.0-9ubuntu0.5+esm6
     - perl-modules-5.30=5.30.0-9ubuntu0.5+esm6
     - perl-openssl-defaults=4
@@ -484,7 +484,7 @@ parts:
     - systemd=245.4-4ubuntu3.24+esm8
     - sysvinit-utils=2.96-2.1ubuntu1
     - tar=1.30+dfsg-7ubuntu0.20.04.4+esm3
-    - tzdata=2026e-0ubuntu0.20.04+esm1
+    - tzdata=2026f-0ubuntu0.20.04+esm1
     - ubuntu-keyring=2020.02.11.4
     - udev=245.4-4ubuntu3.24+esm8
     - util-linux=2.34-0.1ubuntu9.6+esm1
@@ -547,8 +547,8 @@ parts:
     - docbook-xml=4.5-9
     - docbook-xsl=1.79.1+dfsg-2
     - docbook=4.5-6
-    - dpkg-dev=1.19.7ubuntu3.2
-    - dpkg=1.19.7ubuntu3.2
+    - dpkg-dev=1.19.7ubuntu3.2+esm1
+    - dpkg=1.19.7ubuntu3.2+esm1
     - e2fsprogs=1.45.5-2ubuntu1.2
     - fakeroot=1.24-1
     - fdisk=2.34-0.1ubuntu9.6+esm1
@@ -625,7 +625,7 @@ parts:
     - libdbus-glib-1-dev=0.110-5fakssync1
     - libdebconfclient0=0.251ubuntu1
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
-    - libdpkg-perl=1.19.7ubuntu3.2
+    - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
     - libelf1=0.176-1.1ubuntu0.1
     - libencode-locale-perl=1.05-1
@@ -831,7 +831,7 @@ parts:
     - libyaml-dev=0.2.2-1
     - libyaml-perl=1.30-1ubuntu0.20.04.1~esm1
     - libzstd1=1.4.4+dfsg-3ubuntu0.1
-    - linux-libc-dev=5.4.0-248.268
+    - linux-libc-dev=5.4.0-249.269
     - lockfile-progs=0.1.18
     - login=1:4.8.1-1ubuntu5.20.04.5+esm1
     - logsave=1.45.5-2ubuntu1.2
@@ -852,7 +852,7 @@ parts:
     - openssl=1.1.1f-1ubuntu2.24+esm6
     - optipng=0.7.7-1
     - passwd=1:4.8.1-1ubuntu5.20.04.5+esm1
-    - patch=2.7.6-6ubuntu0.1~esm1
+    - patch=2.7.6-6ubuntu0.1~esm2
     - perl-base=5.30.0-9ubuntu0.5+esm6
     - perl-modules-5.30=5.30.0-9ubuntu0.5+esm6
     - perl-openssl-defaults=4
@@ -902,7 +902,7 @@ parts:
     - systemd=245.4-4ubuntu3.24+esm8
     - sysvinit-utils=2.96-2.1ubuntu1
     - tar=1.30+dfsg-7ubuntu0.20.04.4+esm3
-    - tzdata=2026e-0ubuntu0.20.04+esm1
+    - tzdata=2026f-0ubuntu0.20.04+esm1
     - ubuntu-keyring=2020.02.11.4
     - udev=245.4-4ubuntu3.24+esm8
     - util-linux=2.34-0.1ubuntu9.6+esm1
@@ -1055,8 +1055,8 @@ parts:
     - docbook-xml=4.5-9
     - docbook-xsl=1.79.1+dfsg-2
     - docbook=4.5-6
-    - dpkg-dev=1.19.7ubuntu3.2
-    - dpkg=1.19.7ubuntu3.2
+    - dpkg-dev=1.19.7ubuntu3.2+esm1
+    - dpkg=1.19.7ubuntu3.2+esm1
     - e2fsprogs=1.45.5-2ubuntu1.2
     - fakeroot=1.24-1
     - fdisk=2.34-0.1ubuntu9.6+esm1
@@ -1133,7 +1133,7 @@ parts:
     - libdbus-glib-1-dev=0.110-5fakssync1
     - libdebconfclient0=0.251ubuntu1
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
-    - libdpkg-perl=1.19.7ubuntu3.2
+    - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
     - libelf1=0.176-1.1ubuntu0.1
     - libencode-locale-perl=1.05-1
@@ -1339,7 +1339,7 @@ parts:
     - libyaml-dev=0.2.2-1
     - libyaml-perl=1.30-1ubuntu0.20.04.1~esm1
     - libzstd1=1.4.4+dfsg-3ubuntu0.1
-    - linux-libc-dev=5.4.0-248.268
+    - linux-libc-dev=5.4.0-249.269
     - lockfile-progs=0.1.18
     - login=1:4.8.1-1ubuntu5.20.04.5+esm1
     - logsave=1.45.5-2ubuntu1.2
@@ -1360,7 +1360,7 @@ parts:
     - openssl=1.1.1f-1ubuntu2.24+esm6
     - optipng=0.7.7-1
     - passwd=1:4.8.1-1ubuntu5.20.04.5+esm1
-    - patch=2.7.6-6ubuntu0.1~esm1
+    - patch=2.7.6-6ubuntu0.1~esm2
     - perl-base=5.30.0-9ubuntu0.5+esm6
     - perl-modules-5.30=5.30.0-9ubuntu0.5+esm6
     - perl-openssl-defaults=4
@@ -1410,7 +1410,7 @@ parts:
     - systemd=245.4-4ubuntu3.24+esm8
     - sysvinit-utils=2.96-2.1ubuntu1
     - tar=1.30+dfsg-7ubuntu0.20.04.4+esm3
-    - tzdata=2026e-0ubuntu0.20.04+esm1
+    - tzdata=2026f-0ubuntu0.20.04+esm1
     - ubuntu-keyring=2020.02.11.4
     - udev=245.4-4ubuntu3.24+esm8
     - util-linux=2.34-0.1ubuntu9.6+esm1
@@ -1640,8 +1640,8 @@ parts:
     - docbook-xml=4.5-9
     - docbook-xsl=1.79.1+dfsg-2
     - docbook=4.5-6
-    - dpkg-dev=1.19.7ubuntu3.2
-    - dpkg=1.19.7ubuntu3.2
+    - dpkg-dev=1.19.7ubuntu3.2+esm1
+    - dpkg=1.19.7ubuntu3.2+esm1
     - e2fsprogs=1.45.5-2ubuntu1.2
     - fakeroot=1.24-1
     - fdisk=2.34-0.1ubuntu9.6+esm1
@@ -1718,7 +1718,7 @@ parts:
     - libdbus-glib-1-dev=0.110-5fakssync1
     - libdebconfclient0=0.251ubuntu1
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
-    - libdpkg-perl=1.19.7ubuntu3.2
+    - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
     - libelf1=0.176-1.1ubuntu0.1
     - libencode-locale-perl=1.05-1
@@ -1924,7 +1924,7 @@ parts:
     - libyaml-dev=0.2.2-1
     - libyaml-perl=1.30-1ubuntu0.20.04.1~esm1
     - libzstd1=1.4.4+dfsg-3ubuntu0.1
-    - linux-libc-dev=5.4.0-248.268
+    - linux-libc-dev=5.4.0-249.269
     - lockfile-progs=0.1.18
     - login=1:4.8.1-1ubuntu5.20.04.5+esm1
     - logsave=1.45.5-2ubuntu1.2
@@ -1945,7 +1945,7 @@ parts:
     - openssl=1.1.1f-1ubuntu2.24+esm6
     - optipng=0.7.7-1
     - passwd=1:4.8.1-1ubuntu5.20.04.5+esm1
-    - patch=2.7.6-6ubuntu0.1~esm1
+    - patch=2.7.6-6ubuntu0.1~esm2
     - perl-base=5.30.0-9ubuntu0.5+esm6
     - perl-modules-5.30=5.30.0-9ubuntu0.5+esm6
     - perl-openssl-defaults=4
@@ -1995,7 +1995,7 @@ parts:
     - systemd=245.4-4ubuntu3.24+esm8
     - sysvinit-utils=2.96-2.1ubuntu1
     - tar=1.30+dfsg-7ubuntu0.20.04.4+esm3
-    - tzdata=2026e-0ubuntu0.20.04+esm1
+    - tzdata=2026f-0ubuntu0.20.04+esm1
     - ubuntu-keyring=2020.02.11.4
     - udev=245.4-4ubuntu3.24+esm8
     - util-linux=2.34-0.1ubuntu9.6+esm1
@@ -2082,7 +2082,7 @@ parts:
 architectures:
 - arm64
 image-info:
-  build_url: https://launchpad.net/~snappy-hwe-team/+snap/network-manager-snap-20/+build/3387005
+  build_url: https://launchpad.net/~snappy-hwe-team/+snap/network-manager-snap-20/+build/3389522
 build-packages:
 - autoconf=2.69-11.1
 - automake=1:1.16.1-4ubuntu6
