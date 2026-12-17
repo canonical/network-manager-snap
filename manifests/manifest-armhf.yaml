@@ -1,9 +1,9 @@
 snapcraft-version: 8.14.5
-snapcraft-started-at: '2026-12-16T11:49:05.805038Z'
+snapcraft-started-at: '2026-12-17T12:34:26.777156Z'
 snapcraft-os-release-id: ubuntu
 snapcraft-os-release-version-id: '20.04'
 name: network-manager
-version: 1.22.10-33
+version: 1.22.10-34
 summary: Network Manager
 description: |
   NetworkManager is a system network service that manages your network
@@ -209,7 +209,7 @@ parts:
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
     - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
-    - libelf1=0.176-1.1ubuntu0.1
+    - libelf1=0.176-1.1ubuntu0.1+esm1
     - libencode-locale-perl=1.05-1
     - liberror-perl=0.17029-1
     - libevent-2.1-7=2.1.11-stable-1ubuntu0.1~esm3
@@ -457,7 +457,7 @@ parts:
     - python3-minimal=3.8.2-0ubuntu2
     - python3-netifaces=0.10.4-1ubuntu4
     - python3-packaging=20.3-1
-    - python3-pkg-resources=45.2.0-1ubuntu0.3
+    - python3-pkg-resources=45.2.0-1ubuntu0.3+esm1
     - python3-pygments=2.3.1+dfsg-1ubuntu2.2
     - python3-pyparsing=2.4.6-1
     - python3-six=1.14.0-2
@@ -624,7 +624,7 @@ parts:
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
     - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
-    - libelf1=0.176-1.1ubuntu0.1
+    - libelf1=0.176-1.1ubuntu0.1+esm1
     - libencode-locale-perl=1.05-1
     - liberror-perl=0.17029-1
     - libevent-2.1-7=2.1.11-stable-1ubuntu0.1~esm3
@@ -872,7 +872,7 @@ parts:
     - python3-minimal=3.8.2-0ubuntu2
     - python3-netifaces=0.10.4-1ubuntu4
     - python3-packaging=20.3-1
-    - python3-pkg-resources=45.2.0-1ubuntu0.3
+    - python3-pkg-resources=45.2.0-1ubuntu0.3+esm1
     - python3-pygments=2.3.1+dfsg-1ubuntu2.2
     - python3-pyparsing=2.4.6-1
     - python3-six=1.14.0-2
@@ -1129,7 +1129,7 @@ parts:
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
     - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
-    - libelf1=0.176-1.1ubuntu0.1
+    - libelf1=0.176-1.1ubuntu0.1+esm1
     - libencode-locale-perl=1.05-1
     - liberror-perl=0.17029-1
     - libevent-2.1-7=2.1.11-stable-1ubuntu0.1~esm3
@@ -1377,7 +1377,7 @@ parts:
     - python3-minimal=3.8.2-0ubuntu2
     - python3-netifaces=0.10.4-1ubuntu4
     - python3-packaging=20.3-1
-    - python3-pkg-resources=45.2.0-1ubuntu0.3
+    - python3-pkg-resources=45.2.0-1ubuntu0.3+esm1
     - python3-pygments=2.3.1+dfsg-1ubuntu2.2
     - python3-pyparsing=2.4.6-1
     - python3-six=1.14.0-2
@@ -1711,7 +1711,7 @@ parts:
     - libdevmapper1.02.1=2:1.02.167-1ubuntu1
     - libdpkg-perl=1.19.7ubuntu3.2+esm1
     - libedit2=3.1-20191231-1
-    - libelf1=0.176-1.1ubuntu0.1
+    - libelf1=0.176-1.1ubuntu0.1+esm1
     - libencode-locale-perl=1.05-1
     - liberror-perl=0.17029-1
     - libevent-2.1-7=2.1.11-stable-1ubuntu0.1~esm3
@@ -1959,7 +1959,7 @@ parts:
     - python3-minimal=3.8.2-0ubuntu2
     - python3-netifaces=0.10.4-1ubuntu4
     - python3-packaging=20.3-1
-    - python3-pkg-resources=45.2.0-1ubuntu0.3
+    - python3-pkg-resources=45.2.0-1ubuntu0.3+esm1
     - python3-pygments=2.3.1+dfsg-1ubuntu2.2
     - python3-pyparsing=2.4.6-1
     - python3-six=1.14.0-2
@@ -2070,7 +2070,7 @@ parts:
 architectures:
 - armhf
 image-info:
-  build_url: https://launchpad.net/~snappy-hwe-team/+snap/network-manager-snap-20/+build/3389521
+  build_url: https://launchpad.net/~snappy-hwe-team/+snap/network-manager-snap-20/+build/3390887
 build-packages:
 - autoconf=2.69-11.1
 - automake=1:1.16.1-4ubuntu6
@@ -2101,7 +2101,7 @@ build-packages:
 - libdbus-glib-1-2=0.110-5fakssync1
 - libdbus-glib-1-dev-bin=0.110-5fakssync1
 - libdbus-glib-1-dev=0.110-5fakssync1
-- libelf1=0.176-1.1ubuntu0.1
+- libelf1=0.176-1.1ubuntu0.1+esm1
 - libencode-locale-perl=1.05-1
 - libevent-2.1-7=2.1.11-stable-1ubuntu0.1~esm3
 - libffi-dev=3.3-4
@@ -2232,7 +2232,7 @@ build-packages:
 - python3-markupsafe=1.1.0-1build2
 - python3-netifaces=0.10.4-1ubuntu4
 - python3-packaging=20.3-1
-- python3-pkg-resources=45.2.0-1ubuntu0.3
+- python3-pkg-resources=45.2.0-1ubuntu0.3+esm1
 - python3-pygments=2.3.1+dfsg-1ubuntu2.2
 - python3-pyparsing=2.4.6-1
 - python3-six=1.14.0-2
