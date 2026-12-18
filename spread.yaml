@@ -66,7 +66,7 @@ backends:
       NTP_SERVER: 'ntp.ps7.internal'
     systems: &openstack-systems
       - ubuntu-core-22-64:
-          image: ubuntu-22.04-64
+          image: snapd-spread/ubuntu-22.04-64
           workers: 2
           storage: 20G
     prepare: |
